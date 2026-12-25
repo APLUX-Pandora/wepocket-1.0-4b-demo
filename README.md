@@ -67,26 +67,29 @@ Available encrypted `.pnpu` variants and Decision assets under `targets/pnpu/`:
 
 ## 3. Run the Web Demo
 
+This repository ships **two separate Web Demos** sharing the same Python SDK (`pandora_wepocket_4b`):
+
+**Generate Web Demo (Chat / VLM, backed by the OpenAI API server)**
+
 ```bash
-sh openai/start.sh \
-  --model-file models/targets/pnpu/WePocketModel1.0-4B-Q4_0.pnpu \
-  --mmproj-file models/targets/pnpu/mmproj-WePocketModel1.0-4B-Q8_0.pnpu \
-  --port 7860
+sh openai/start.sh   --model-file models/targets/pnpu/WePocketModel1.0-4B-Q4_0.pnpu   --mmproj-file models/targets/pnpu/mmproj-WePocketModel1.0-4B-Q8_0.pnpu   --port 7860
 ```
 
-Open the printed `https://<device-ip>:7860/?token=…` address in your browser, accept the certificate warning once, and chat with text, images, or uploaded videos. Stop it with `Ctrl+C`.
+Open the printed `https://<device-ip>:7860/?token=…` address in your browser, accept the certificate warning once, and chat with text, images, or uploaded videos. This launches the OpenAI-compatible API server together with the Chat Web UI. Stop it with `Ctrl+C`.
 
-An interactive Decision Studio Web Demo for `model.decide()` (`choice`, `noul`, and `rank`) is also included:
+**Decision Studio Web Demo (Structured Decision, standalone — no OpenAI API server required)**
 
 ```bash
 bash demo/decision/run.sh --model-dir models --port 8765
 ```
 
-See the [Decision Studio guide](demo/decision/README.md). On dual-NPU QCS9075 devices, pass `--device-id 0,1` to use both NPUs.
+Open `http://<device-ip>:8765/` in your browser to run `choice`, `noul`, and `score` decisions directly via `model.decide()` without starting the OpenAI server. See the [Decision Studio guide](demo/decision/README.md). On dual-NPU QCS9075 devices, pass `--device-id 0,1` to use both NPUs.
 
 ## 4. Python Usage
 
-In the same environment, from the Demo root:
+In the same environment, from the Demo root, a single SDK (`pandora_wepocket_4b.LanguageModel`) provides both **Generate** (`model.generate()`) and **Decision** (`model.decide()`):
+
+**Generate mode (`model.generate()` — multimodal chat)**
 
 ```python
 from pandora_wepocket_4b import LanguageModel
@@ -109,6 +112,34 @@ with LanguageModel.from_pretrained(
     print(result.text)
 ```
 
+**Decision mode (`model.decide()` — structured `choice` / `noul` / `score`, no OpenAI server required)**
+
+```python
+from pandora_wepocket_4b import LanguageModel
+
+with LanguageModel.from_pretrained(
+    model_file="models/targets/pnpu/WePocketModel1.0-4B-Q4_0.pnpu",
+    mmproj_file="models/targets/pnpu/mmproj-WePocketModel1.0-4B-Q8_0.pnpu",
+) as model:
+    choice = model.decide(
+        candidates=[
+            "An indoor office or room scene",
+            "An outdoor highway with cars",
+        ],
+        decision_type="choice",
+        context="Classify the main scene shown in the image.",
+        image="samples/images/sample_frame.png",
+    )
+    print(choice.pred, choice.description, round(choice.confidence, 4))
+
+    noul = model.decide(
+        decision_type="noul",
+        context="Is there a person visible in the image?",
+        image="samples/images/sample_frame.png",
+    )
+    print(noul.pred, noul.description, round(noul.confidence, 4))
+```
+
 Omitting sampling parameters defaults to greedy decoding. Recommended sampling profiles (from `models.json`):
 
 | Mode | `do_sample` | `temperature` | `top_p` | `top_k` | `repetition_penalty` |
@@ -119,16 +150,12 @@ More in the [Python API](sdk/PYTHON_API.md) and [examples](examples/README.md).
 
 ## 5. OpenAI API
 
-Call WePocketModel1.0-4B from any OpenAI client. Start the server on the device (the Web Demo in section 3 is the same server; if it is already running, skip this step):
+Call WePocketModel1.0-4B (**Generate** mode) from any OpenAI client; structured **Decision** mode runs directly via the Python SDK (`model.decide()`) or the standalone Decision Studio Web Demo in section 3 without an OpenAI API server. Start the server on the device (the Generate Web Demo in section 3 is the same server; if it is already running, skip this step):
 
 ```bash
-sh openai/start.sh \
-  --model-file models/targets/pnpu/WePocketModel1.0-4B-Q4_0.pnpu \
-  --mmproj-file models/targets/pnpu/mmproj-WePocketModel1.0-4B-Q8_0.pnpu            # API + Web page (default)
+sh openai/start.sh   --model-file models/targets/pnpu/WePocketModel1.0-4B-Q4_0.pnpu   --mmproj-file models/targets/pnpu/mmproj-WePocketModel1.0-4B-Q8_0.pnpu            # API + Web page (default)
 
-sh openai/start.sh \
-  --model-file models/targets/pnpu/WePocketModel1.0-4B-Q4_0.pnpu \
-  --mmproj-file models/targets/pnpu/mmproj-WePocketModel1.0-4B-Q8_0.pnpu --no-web   # API only
+sh openai/start.sh   --model-file models/targets/pnpu/WePocketModel1.0-4B-Q4_0.pnpu   --mmproj-file models/targets/pnpu/mmproj-WePocketModel1.0-4B-Q8_0.pnpu --no-web   # API only
 ```
 
 In a second terminal on the device, from the Demo root:
