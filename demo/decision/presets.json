@@ -1,0 +1,83 @@
+[
+  {
+    "id": "skiing",
+    "title": "Understand a scene",
+    "subtitle": "Learning to ski",
+    "type_label": "Choice",
+    "source": "APLUX Original Sample (CC0-1.0)",
+    "file": "decision_skiing.jpg",
+    "request": {
+      "model": "wepocket-1.0-4b",
+      "state": {
+        "task": "Look at the attached image and answer the question."
+      },
+      "questions": {
+        "answer": {
+          "type": "choice",
+          "instructions": "Based on the image, what is the primary focus of the scene?",
+          "criteria": {
+            "A": "The adult and child are enjoying a walk in a snowy area.",
+            "B": "The adult and child are participating in a snowball fight.",
+            "C": "The adult and child are hiking in a mountainous region.",
+            "D": "The adult and child are standing on a snowy surface, with the child wearing skis, indicating they are learning how to ski."
+          }
+        }
+      }
+    },
+    "reference": {
+      "answer": "D"
+    }
+  },
+  {
+    "id": "sandwich",
+    "title": "Check what is present",
+    "subtitle": "A sandwich on a plate",
+    "type_label": "Yes / no",
+    "source": "APLUX Original Sample (CC0-1.0)",
+    "file": "decision_sandwich.jpg",
+    "request": {
+      "model": "wepocket-1.0-4b",
+      "state": {
+        "task": "Look at the attached image and answer the question."
+      },
+      "questions": {
+        "answer": {
+          "type": "noul",
+          "instructions": "Is there a sandwich in the image?"
+        }
+      }
+    },
+    "reference": {
+      "answer": "true"
+    }
+  },
+  {
+    "id": "food-web",
+    "title": "Read a diagram",
+    "subtitle": "A rabbit in the food web",
+    "type_label": "Choice",
+    "source": "APLUX Original Diagram (CC0-1.0)",
+    "file": "decision_food_web.png",
+    "request": {
+      "model": "wepocket-1.0-4b",
+      "state": {
+        "task": "Look at the attached image and answer the question."
+      },
+      "questions": {
+        "answer": {
+          "type": "choice",
+          "instructions": "What type of plant life consumer is a bunny in this chart?",
+          "criteria": {
+            "A": "secondary",
+            "B": "tertiary",
+            "C": "primary",
+            "D": "uncertain"
+          }
+        }
+      }
+    },
+    "reference": {
+      "answer": "C"
+    }
+  }
+]

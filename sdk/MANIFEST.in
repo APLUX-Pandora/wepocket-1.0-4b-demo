@@ -1,0 +1,9 @@
+include README.md
+include PYTHON_API.md
+include RUNTIME_API.md
+include SHA256SUMS
+recursive-include include *.h
+recursive-include lib *.so *.so.* *.txt SHA256SUMS
+recursive-include lib/pnpu *.so *.so.*
+recursive-include lib/ffmpeg *.so *.so.* *.txt
+recursive-include wheels *.whl

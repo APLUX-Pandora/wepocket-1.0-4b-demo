@@ -1,0 +1,25 @@
+Pandora WePocketModel1.0-4B SDK and Demo
+Copyright (c) APLUX.
+
+Upstream model:
+- tencent/WePocketModel1.0-4B (https://huggingface.co/tencent/WePocketModel1.0-4B), licensed under Apache License 2.0 (see LICENSES/Apache-2.0.txt).
+
+Bundled native libraries and runtime components:
+- lib/libwepocket_4b.so: Pandora WePocketModel1.0-4B native C ABI loader shim (Pandora Model SDK license; dynamically loads lib/pnpu/libwepocket_4b_pnpu.so).
+- lib/pnpu/libwepocket_4b_pnpu.so: Pandora WePocketModel1.0-4B PNPU backend plugin (Pandora Model SDK license; statically links llama.cpp / ggml (MIT), nlohmann/json (MIT), stb_image (MIT), and pandora-video).
+- lib/pnpu/libggml-htp-v73.so, libggml-htp-v75.so, libggml-htp-v79.so, libggml-htp-v81.so, libggml-htp-v85.so: Qualcomm Hexagon HTP backend skeletons for llama.cpp / ggml (MIT, see LICENSES/llama-cpp-MIT.txt).
+- lib/ffmpeg/libavcodec.so.60, libavformat.so.60, libavutil.so.58, libswscale.so.7: FFmpeg 6.1.2 minimal LGPL shared libraries loaded dynamically via dlopen() (LGPL-2.1-or-later, see LICENSES/LGPL-2.1.txt and sdk/lib/ffmpeg/NOTICE.txt).
+- wheels/pandora_runtime-1.5.0-py3-none-linux_aarch64.whl: Pandora Runtime (Apache-2.0 / Pandora Model SDK, see LICENSES/Apache-2.0.txt).
+- wheels/pandora_openai-0.11.0-py3-none-any.whl: Pandora OpenAI Server & Web UI (Apache-2.0 / Pandora Model SDK, see LICENSES/Apache-2.0.txt).
+
+External Python dependencies installed via pip:
+- huggingface_hub (Apache-2.0)
+- numpy (BSD-3-Clause)
+- pillow (MIT-CMU / HPND)
+
+Additional license texts are provided in LICENSES/ (Apache-2.0.txt, LGPL-2.1.txt, llama-cpp-MIT.txt, nlohmann-json-MIT.txt, OpenSSL.txt, stb-image-MIT.txt, Pandora-Model-SDK.en.txt, Pandora-Model-SDK.zh-CN.txt).
+
+Bundled sample media assets:
+- demo/decision/media/decision_skiing.jpg, decision_sandwich.jpg, decision_food_web.png: Original sample images and diagram created by APLUX for this Demo (Author: APLUX, License: CC0-1.0 / Public Domain Dedication; also usable under Apache-2.0).
+- samples/images/sample_frame.png, samples/videos/home_security_nvr.mp4: Original sample image and H.264 video created by APLUX for this Demo (Author: APLUX, License: CC0-1.0 / Public Domain Dedication; also usable under Apache-2.0).
+- demo/decision/static/logo.png: APLUX brand mark (Copyright (c) APLUX).
