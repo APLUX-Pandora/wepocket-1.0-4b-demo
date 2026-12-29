@@ -62,7 +62,6 @@ Available encrypted `.pnpu` variants and Decision assets under `targets/pnpu/`:
 | Language model (`model_file`) | **`Q4_0` (recommended)** | `targets/pnpu/WePocketModel1.0-4B-Q4_0.pnpu` |
 | Language model (`model_file`) | `Q4_K_M` | `targets/pnpu/WePocketModel1.0-4B-Q4_K_M.pnpu` |
 | Vision projector (`mmproj_file`) | **`Q8_0` (recommended)** | `targets/pnpu/mmproj-WePocketModel1.0-4B-Q8_0.pnpu` |
-| Vision projector (`mmproj_file`) | `F16` | `targets/pnpu/mmproj-WePocketModel1.0-4B-F16.pnpu` |
 | Decision assets (for `model.decide()`) | `F32` | `targets/pnpu/decision_slot.f32`, `targets/pnpu/decision_head.f32` |
 
 ## 3. Run the Web Demo

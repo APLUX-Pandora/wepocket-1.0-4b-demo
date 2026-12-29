@@ -42,7 +42,6 @@ models/
         ├── WePocketModel1.0-4B-Q4_0.pnpu
         ├── WePocketModel1.0-4B-Q4_K_M.pnpu
         ├── mmproj-WePocketModel1.0-4B-Q8_0.pnpu
-        ├── mmproj-WePocketModel1.0-4B-F16.pnpu
         ├── decision_slot.f32
         └── decision_head.f32
 ```
@@ -53,10 +52,9 @@ All model weights in [APLUX-Pandora/WePocketModel1.0-4B](https://huggingface.co/
 
 | Component | Variant | File | Size |
 | --- | --- | --- | --- |
-| Language model | `Q4_0` (default) | `targets/pnpu/WePocketModel1.0-4B-Q4_0.pnpu` | 2.37 GiB |
-| Language model | `Q4_K_M` | `targets/pnpu/WePocketModel1.0-4B-Q4_K_M.pnpu` | 2.65 GiB |
+| Language model | `Q4_0` (default) | `targets/pnpu/WePocketModel1.0-4B-Q4_0.pnpu` | 2.38 GiB |
+| Language model | `Q4_K_M` | `targets/pnpu/WePocketModel1.0-4B-Q4_K_M.pnpu` | 2.53 GiB |
 | Vision projector | `Q8_0` (default) | `targets/pnpu/mmproj-WePocketModel1.0-4B-Q8_0.pnpu` | 350 MiB |
-| Vision projector | `F16` | `targets/pnpu/mmproj-WePocketModel1.0-4B-F16.pnpu` | 642 MiB |
 | Decision assets | `F32` | `targets/pnpu/decision_slot.f32`, `targets/pnpu/decision_head.f32` | 2.5 MiB |
 
 Pass explicit paths via `model_file=` and `mmproj_file=` (or `--model-file` and `--mmproj-file` on the CLI). Decision assets (`decision_slot.f32` and `decision_head.f32`) are auto-discovered next to `model_file` when omitted.
